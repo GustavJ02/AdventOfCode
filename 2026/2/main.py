@@ -58,3 +58,21 @@ for i in range(len(path)):
             break
 
 print("Part 2:", length)
+
+order = "rvbgyo"
+
+mod_path = sorted(path, key=lambda x: order.index(x))
+
+start = "r"
+
+length = 0
+
+for i in range(len(mod_path)):
+    distance = (roygbv[mod_path[i]] - roygbv[start]) % 6
+    if distance == 0:
+        distance = 6
+    #print(f"Distance from {start} to {path[i]}: {distance}")
+    start = mod_path[i]
+    length += distance
+
+print("Part 2 (alternative):", length)
